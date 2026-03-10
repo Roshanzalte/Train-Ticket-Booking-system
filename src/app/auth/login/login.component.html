@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Train App Login</title>
+</head>
+
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <div class="card shadow">
+                    <div class="card-header text-center bg-primary text-white">
+                        <h4>Login</h4>
+                    </div>
+                    <div class="card-body">
+                        <form #loginForm="ngForm" (ngSubmit)="onLogin(loginForm)">
+                            <!-- Mobile Number -->
+                            <div class="mb-3">
+                                <label class="form-label">Mobile Number</label>
+                                <input type="text" class="form-control" [(ngModel)]="loginObj.phone"
+                                    placeholder="Enter mobile number" #phone="ngModel" name="phone" required
+                                    maxlength="10">
+                                <div *ngIf="phone.invalid && phone.touched" class=" text-danger"> enter valid mobile
+                                    number</div>
+                            </div>
+                            <!-- Password -->
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <input type="password" class="form-control" [(ngModel)]="loginObj.password"
+                                    placeholder="Enter password" name="password">
+                            </div>
+                            <!-- Login Button -->
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">
+                                    Login
+                                </button>
+                            </div><br>
+                            <span [routerLink]="['/register']" class="text-danger">register here</span>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

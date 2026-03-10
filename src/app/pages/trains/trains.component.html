@@ -1,0 +1,37 @@
+<!-- Train Results -->
+<div class="container mt-4" >
+  <div class="card shadow-sm p-3 border-primary" style="background: #f0f8ff;">
+    <h4 class="card-title mb-3 text-primary">Available Trains</h4>
+    <div class="table-responsive">
+      <table class="table table-hover table-striped align-middle">
+        <thead style="background-color: #0d6efd; color: white;">
+          <tr>
+            <th>Train No</th>
+            <th>Train Name</th>
+            <th>Departure Time</th>
+            <th>Arrival Time</th>
+            <th>Total Seats</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let train of trainList">
+            <td class="fw-bold text-dark">{{train.trainNo}}</td>
+            <td class="text-secondary">{{train.trainName}}</td>
+            <td class="text-success">{{train.departureTime}}</td>
+            <td class="text-danger">{{train.arrivalTime}}</td>
+            <td class="fw-bold">{{train.totalSeats}}</td>
+            <td class="text-danger" (click)="book(train)">Book now</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- No Trains Found -->
+<div class="container mt-4" *ngIf="trainList?.length === 0">
+  <div class="alert alert-warning text-center" style="font-weight: 600; background-color: #fff3cd; color: #856404;">
+    No trains found for the selected route and date.
+  </div>
+</div>
